@@ -1,0 +1,23 @@
+name: aiRoute Gateway CI
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/ad-hoc/airoute_gateway.py'
+      - 'scripts/ad-hoc/run_worker.py'
+      - 'tests/integration/test_airoute.py'
+      - '.github/workflows/airoute_ci.yml'
+  push:
+    branches:
+      - 'feat/adr024-gateway-routing-precedence'
+
+jobs:
+  test-gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run ADR-024 aiRoute gateway unit and HTTP tests
+        run: python -m unittest discover -s tests/integration -p "test_airoute.py" -v
